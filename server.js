@@ -70,5 +70,5 @@ app.post("/sugestao", async (req, res) => {
 
 //INICIA O SERVIDOR// 
 app.listen(PORT, () => {
-    console.log(`✅ Servidor rodando em http://localhost:${PORT}`);
+    console.log(`Servidor rodando em http://localhost:${PORT}`);
 });
