@@ -1,15 +1,7 @@
-// =============================================
-//   CONFIGURAÇÃO
-// =============================================
 
-// Sua chave da API do OpenWeatherMap
 const CHAVE_CLIMA = "5d62f5c09c72bcf51a8f8e47ac098867";
 
-
-// =============================================
-//   BUSCAR CLIMA
-// =============================================
-
+//BUSCAR CLIMA//
 async function buscar() {
     const cidade = document.getElementById("input-cidade").value.trim();
 
@@ -39,10 +31,7 @@ async function buscar() {
     }
 }
 
-
-// =============================================
-//   EXIBIR DADOS DO CLIMA
-// =============================================
+//EXIBIR DADOS DO CLIMA//
 
 function mostrarClima(dados) {
     // Salva os dados no localStorage para usar na sugestão de roupa
@@ -64,10 +53,7 @@ function mostrarClima(dados) {
     mostrarEstado("weather");
 }
 
-
-// =============================================
-//   GERENCIAR ESTADOS DA TELA
-// =============================================
+//GERENCIAR ESTADOS DA TELA//
 
 function mostrarEstado(estado) {
     document.getElementById("loading").style.display      = estado === "loading" ? "block" : "none";
@@ -75,10 +61,7 @@ function mostrarEstado(estado) {
     document.getElementById("weather-main").style.display = estado === "weather" ? "block" : "none";
 }
 
-
-// =============================================
-//   FORMATAR DATA EM PORTUGUÊS
-// =============================================
+//FORMATAR DATA//
 
 function formatarData() {
     return new Date().toLocaleDateString("pt-BR", {
@@ -89,9 +72,7 @@ function formatarData() {
 }
 
 
-// =============================================
-//   RECONHECIMENTO DE VOZ
-// =============================================
+//RECONHECIMENTO DE VOZ//
 
 function usarVoz() {
     const SpeechAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -120,16 +101,13 @@ function usarVoz() {
 }
 
 
-// =============================================
-//   SUGESTÃO DE ROUPA COM IA (GEMINI)
-// =============================================
+//SUGESTÃO DE ROUPA COM IA (GEMINI)//
 
 async function pedirSugestaoRoupa() {
     const dados = JSON.parse(localStorage.getItem("dadosClima"));
 
     if (!dados) return;
-
-    // Usando getElementById igual ao resto do código
+    
     const btnIA    = document.getElementById("btn-ia");
     const respostaEl = document.getElementById("ia-response");
 
