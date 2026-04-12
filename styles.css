@@ -1,6 +1,4 @@
-/* =============================================
-   RESET E VARIÁVEIS GLOBAIS
-   ============================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -29,9 +27,6 @@
     --radius-xl:  32px;
 }
 
-/* =============================================
-   BODY E FUNDO
-   ============================================= */
 body {
     font-family: var(--font-body);
     background-color: var(--bg-dark);
@@ -83,9 +78,6 @@ body {
     opacity: 0.2;
 }
 
-/* =============================================
-   CARD PRINCIPAL
-   ============================================= */
 .card {
     position: relative;
     z-index: 1;
@@ -100,9 +92,6 @@ body {
     color: var(--text-primary);
 }
 
-/* =============================================
-   CABEÇALHO
-   ============================================= */
 .card-header {
     display: flex;
     justify-content: space-between;
@@ -132,9 +121,7 @@ body {
     letter-spacing: 0.3px;
 }
 
-/* =============================================
-   BARRA DE BUSCA
-   ============================================= */
+/* BARRA DE BUSCA */
 .search-row {
     display: flex;
     gap: 8px;
@@ -203,9 +190,7 @@ body {
     fill: rgba(255, 120, 120, 0.9);
 }
 
-/* =============================================
-   LOADING SPINNER
-   ============================================= */
+/*LOADING SPINNER*/
 .loading {
     display: none;
     text-align: center;
@@ -231,9 +216,7 @@ body {
     color: var(--text-muted);
 }
 
-/* =============================================
-   MENSAGEM DE ERRO
-   ============================================= */
+/*MENSAGEM DE ERRO*/
 .error-msg {
     display: none;
     text-align: center;
@@ -246,9 +229,7 @@ body {
     margin-bottom: 8px;
 }
 
-/* =============================================
-   SEÇÃO PRINCIPAL DO CLIMA
-   ============================================= */
+/*SEÇÃO PRINCIPAL DO CLIMA */
 .weather-main {
     display: none;
     animation: fadeUp 0.4s ease both;
@@ -327,9 +308,7 @@ body {
     text-transform: capitalize;
 }
 
-/* =============================================
-   CARDS DE ESTATÍSTICAS
-   ============================================= */
+/* CARDS DE ESTATÍSTICAS*/
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -362,18 +341,13 @@ body {
     color: var(--text-primary);
 }
 
-/* =============================================
-   DIVISOR
-   ============================================= */
 .divider {
     border: none;
     border-top: 1px solid var(--card-border);
     margin-bottom: 20px;
 }
 
-/* =============================================
-   SEÇÃO DE IA
-   ============================================= */
+
 .ia-section {}
 
 .ia-label {
@@ -452,9 +426,7 @@ body {
     animation: fadeUp 0.3s ease;
 }
 
-/* =============================================
-   RESPONSIVO
-   ============================================= */
+/*RESPONSIVO*/
 @media (max-width: 500px) {
     .card {
         padding: 22px 20px 28px;
