@@ -1,0 +1,475 @@
+/* =============================================
+   RESET E VARIÁVEIS GLOBAIS
+   ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --font-display: 'Syne', sans-serif;
+    --font-body:    'DM Sans', sans-serif;
+
+    --bg-dark:      #0a0a12;
+    --card-bg:      rgba(255, 255, 255, 0.05);
+    --card-border:  rgba(255, 255, 255, 0.10);
+    --input-bg:     rgba(255, 255, 255, 0.07);
+
+    --text-primary:   #f0f0f5;
+    --text-secondary: rgba(240, 240, 245, 0.50);
+    --text-muted:     rgba(240, 240, 245, 0.30);
+
+    --accent:       #7c6bff;
+    --accent-soft:  rgba(124, 107, 255, 0.20);
+
+    --radius-sm:  10px;
+    --radius-md:  16px;
+    --radius-lg:  24px;
+    --radius-xl:  32px;
+}
+
+/* =============================================
+   BODY E FUNDO
+   ============================================= */
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+}
+
+/* Orbs de fundo (efeito de luz ambiente) */
+.bg-orbs {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+}
+
+.orb-1 {
+    width: 400px;
+    height: 400px;
+    background: #3b2fff;
+    top: -100px;
+    left: -100px;
+}
+
+.orb-2 {
+    width: 300px;
+    height: 300px;
+    background: #7c00ff;
+    bottom: -80px;
+    right: -60px;
+}
+
+.orb-3 {
+    width: 200px;
+    height: 200px;
+    background: #0099ff;
+    top: 50%;
+    left: 60%;
+    opacity: 0.2;
+}
+
+/* =============================================
+   CARD PRINCIPAL
+   ============================================= */
+.card {
+    position: relative;
+    z-index: 1;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 28px 32px;
+    color: var(--text-primary);
+}
+
+/* =============================================
+   CABEÇALHO
+   ============================================= */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.logo {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-primary);
+}
+
+.logo-dot {
+    color: var(--accent);
+}
+
+.badge {
+    font-size: 11px;
+    color: var(--text-muted);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    padding: 4px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.3px;
+}
+
+/* =============================================
+   BARRA DE BUSCA
+   ============================================= */
+.search-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.search-input {
+    flex: 1;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input:focus {
+    border-color: rgba(124, 107, 255, 0.5);
+}
+
+/* Botões de ícone (lupa e microfone) */
+.btn-icon {
+    width: 46px;
+    height: 46px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.btn-icon:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-icon svg {
+    width: 18px;
+    height: 18px;
+    fill: var(--text-secondary);
+    transition: fill 0.2s;
+}
+
+.btn-icon:hover svg {
+    fill: var(--text-primary);
+}
+
+/* Estado: gravando voz */
+.btn-icon.listening {
+    border-color: rgba(255, 80, 80, 0.5);
+    background: rgba(255, 80, 80, 0.12);
+}
+
+.btn-icon.listening svg {
+    fill: rgba(255, 120, 120, 0.9);
+}
+
+/* =============================================
+   LOADING SPINNER
+   ============================================= */
+.loading {
+    display: none;
+    text-align: center;
+    padding: 36px 0;
+}
+
+.spinner {
+    width: 32px;
+    height: 32px;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    margin: 0 auto 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.loading p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* =============================================
+   MENSAGEM DE ERRO
+   ============================================= */
+.error-msg {
+    display: none;
+    text-align: center;
+    padding: 16px;
+    background: rgba(255, 80, 80, 0.08);
+    border: 1px solid rgba(255, 80, 80, 0.2);
+    border-radius: var(--radius-md);
+    color: rgba(255, 160, 160, 0.9);
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+/* =============================================
+   SEÇÃO PRINCIPAL DO CLIMA
+   ============================================= */
+.weather-main {
+    display: none;
+    animation: fadeUp 0.4s ease both;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Linha cidade + país */
+.city-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+}
+
+.city-name {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+}
+
+.city-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+}
+
+.country-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(124, 107, 255, 0.3);
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+/* Temperatura principal */
+.temp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.temp-big {
+    font-family: var(--font-display);
+    font-size: 80px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -4px;
+    color: var(--text-primary);
+}
+
+.temp-info {
+    text-align: right;
+}
+
+.weather-icon {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 0 12px rgba(124, 107, 255, 0.3));
+}
+
+.weather-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-transform: capitalize;
+}
+
+/* =============================================
+   CARDS DE ESTATÍSTICAS
+   ============================================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+.stat-card {
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: 14px 10px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* =============================================
+   DIVISOR
+   ============================================= */
+.divider {
+    border: none;
+    border-top: 1px solid var(--card-border);
+    margin-bottom: 20px;
+}
+
+/* =============================================
+   SEÇÃO DE IA
+   ============================================= */
+.ia-section {}
+
+.ia-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.btn-ia {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #5a4fff, #9b59f5);
+    border: none;
+    border-radius: var(--radius-md);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+}
+
+.btn-ia:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+.btn-ia:active {
+    transform: scale(0.98);
+}
+
+.btn-ia:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Pontos de carregamento da IA */
+.ia-loading {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 0 4px;
+}
+
+.dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: bounce 1.2s infinite;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%            { transform: translateY(-6px); }
+}
+
+/* Resposta da IA */
+.ia-response {
+    display: none;
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(124, 107, 255, 0.25);
+    border-radius: var(--radius-md);
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(220, 215, 255, 0.9);
+    animation: fadeUp 0.3s ease;
+}
+
+/* =============================================
+   RESPONSIVO
+   ============================================= */
+@media (max-width: 500px) {
+    .card {
+        padding: 22px 20px 28px;
+        border-radius: var(--radius-lg);
+    }
+
+    .temp-big {
+        font-size: 64px;
+    }
+
+    .city-name {
+        font-size: 22px;
+    }
+
+    .search-input {
+        font-size: 14px;
+    }
+}
