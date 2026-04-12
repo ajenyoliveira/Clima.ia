@@ -1,14 +1,10 @@
-// =============================================
-//   IMPORTAÇÕES
-// =============================================
 
+//IMPORTAÇÕES// 
 const express = require("express");
 const cors    = require("cors");
 require("dotenv").config();
 
-// =============================================
-//   CONFIGURAÇÃO DO SERVIDOR
-// =============================================
+//CONFIGURAÇÃO DO SERVIDOR//
 
 const app  = express();
 const PORT = 3000;
@@ -17,9 +13,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("."));
 
-// =============================================
-//   ROTA: SUGESTÃO DE ROUPA COM IA
-// =============================================
+
+//ROTA: SUGESTÃO DE ROUPA COM IA//
 
 app.post("/sugestao", async (req, res) => {
 
@@ -72,10 +67,8 @@ app.post("/sugestao", async (req, res) => {
 
 });
 
-// =============================================
-//   INICIA O SERVIDOR
-// =============================================
 
+//INICIA O SERVIDOR// 
 app.listen(PORT, () => {
     console.log(`✅ Servidor rodando em http://localhost:${PORT}`);
 });
