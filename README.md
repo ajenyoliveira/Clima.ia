@@ -3,7 +3,7 @@
 
 Aplicação web de previsão do tempo que utiliza inteligência artificial para sugerir roupas com base nas condições climáticas atuais.
 
----
+
 
 ## Funcionalidades
 
@@ -13,7 +13,7 @@ Aplicação web de previsão do tempo que utiliza inteligência artificial para 
 * Sugestão de roupa gerada por IA
 * Layout responsivo para mobile e desktop
 
----
+
 
 ## Tecnologias Utilizadas
 
@@ -23,7 +23,7 @@ Aplicação web de previsão do tempo que utiliza inteligência artificial para 
 * Groq API com LLaMA 3 (geração de sugestões)
 * Web Speech API (reconhecimento de voz no navegador)
 
----
+
 
 ## Como rodar o projeto
 
